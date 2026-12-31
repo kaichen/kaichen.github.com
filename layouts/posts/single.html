@@ -1,32 +1,31 @@
 {{ define "main" }}
-<article>
-<h1>{{ .Title }}</h1>
-<ul class="post-metadata">
-    <li>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-    </li>
-    {{ range .Params.tags }}
-    <li>
-        <a href="/blog/categories/{{ . | urlize }}/" class="post-tag">#{{ . }}</a>{{ if not (eq . (index $.Params.tags (sub (len $.Params.tags) 1))) }},{{ end }}
-    </li>
-    {{ end }}
-</ul>
-{{ .Content }}
+<article class="article">
+  <header class="page-heading">
+    <h1{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ partial "tags.html" . }}
+    </div>
+  </header>
 
-{{ if or .PrevInSection .NextInSection }}
-<ul class="links-nextprev">
+  <div class="prose"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Content }}</div>
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="adjacent" aria-label="Adjacent posts">
     {{ with .PrevInSection }}
-    <li>Previous:
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </li>
+    <a href="{{ .RelPermalink }}" rel="prev">
+      <span>{{ partial "icon.html" "left" }} Previous</span>
+      {{ .Title }}
+    </a>
     {{ end }}
     {{ with .NextInSection }}
-    <li>Next:
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </li>
+    <a href="{{ .RelPermalink }}" rel="next">
+      <span>Next {{ partial "icon.html" "right" }}</span>
+      {{ .Title }}
+    </a>
     {{ end }}
-</ul>
-{{ end }}
+  </nav>
+  {{ end }}
 
 {{ if .Site.Params.comments.provider }}
 <div id="disqus_thread"></div>

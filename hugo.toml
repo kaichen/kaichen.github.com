@@ -1,5 +1,6 @@
 baseURL = "https://thekaiway.com/"
-languageCode = "en-us"
+locale = "en-US"
+hasCJKLanguage = true
 title = "The Kai Way"
 subtitle = "Pragmaticly hacking"
 author = "Kai Chen"
@@ -7,18 +8,26 @@ author = "Kai Chen"
 # Enable Git info for last modified dates
 enableGitInfo = true
 
+# Generate a small header image while keeping the original avatar URL.
+[[module.mounts]]
+  source = "static/images/avatar.jpg"
+  target = "assets/images/avatar.jpg"
+
 # Pagination
 [pagination]
   pagerSize = 8
 
-# Taxonomies
+# Keep the original category URLs for post tags.
 [taxonomies]
-  categories = "blog/categories"
-  tags = "blog/categories"
+  tag = "tags"
 
 # Permalinks - Match existing URL structure
 [permalinks]
   posts = "/:year/:month/:day/:slug/"
+  [permalinks.taxonomy]
+    tags = "/blog/categories/"
+  [permalinks.term]
+    tags = "/blog/categories/:slug/"
 
 # RSS Output
 [outputFormats.RSS]
@@ -47,6 +56,7 @@ enableGitInfo = true
   author = "Kai Chen"
   email = "kai@thekaiway.com"
   github = "kaichen"
+  x = "_kaichen"
   
   # Comments
   [params.comments]

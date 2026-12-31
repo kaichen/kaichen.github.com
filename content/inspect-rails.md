@@ -6,8 +6,6 @@ tags: ["series"]
 slug: "inspect-rails"
 ---
 
-# Inspect Rails
-
 这是一本关于Ruby on Rails框架内部实现的书，目标针对中高级开发者，帮助大家去理解Rails的实现和设计，在阅读本书之后能一直跟进Rails框架的源码更新。本书是基于Rails 4.0 stable编写的。
 
 目前完成度已经有40%，已停止更新

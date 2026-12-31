@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 104" shape-rendering="crispEdges" fill="#242539">
+  <title>A cat napping on a computer</title>
+  <defs>
+    <path id="spark" d="M-1-5h2v3h1v1h3v2H2v1H1v3h-2V2h-1V1h-3v-2h3v-1h1z"/>
+    <pattern id="keys" width="5" height="3" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5v3H0z" fill="#89899c"/>
+      <path d="M0 0h4v2H0z" fill="#faf9f5"/>
+    </pattern>
+  </defs>
+
+  <!-- Reflections and desk shadows -->
+  <path fill="#878dac" opacity=".2" d="M13 85h122v2h8v4h-17v2h-11v5h-17v2H30v-2h-5v-3h4v-3H8v-3h5z"/>
+  <path fill="#878dac" opacity=".35" d="M14 86h14v2H14zm16 9h66v3H30zm67-2h21v3H97zm27-7h14v3h-14z"/>
+  <g fill="#347df7">
+    <use href="#spark" x="28" y="26"/>
+    <use href="#spark" x="127" y="40"/>
+    <path d="M15 33h2v2h-2zm22-19h2v2h-2zm97 10h2v2h-2zm-23-13h2v2h-2z"/>
+  </g>
+  <path fill="#93bcff" d="M34 35h2v2h-2zm83-18h2v2h-2zm22 27h2v2h-2z"/>
+
+  <!-- Computer case, feet and drive -->
+  <path d="M46 28h4v-2h5v-2h5v-2h50v2h3v3h2v52h-3v2h-4v2h-4v2h-5v3H47v-3h-4v-2h-2V31h2v-2h3z"/>
+  <path fill="#747589" d="M49 84h48v2H49z"/>
+  <path fill="#b4b4c4" d="M98 29h3v-2h5v-2h5v3h2v49h-3v2h-4v2h-4v1h-2V31h-2z"/>
+  <path fill="#85869a" d="M102 31h2v46h3v-1h4v-2h2v4h-3v2h-4v2h-5V32h1z"/>
+  <path fill="#54566d" d="M104 51h2v18h-2zm4-2h2v18h-2z"/>
+  <path fill="#fffdf3" d="M45 30h52v2h2v49h-2v2H45v-2h-2V32h2z"/>
+  <path fill="#e0dfdd" d="M46 32h51v49H44V33h2z"/>
+  <path fill="#bcbdcb" d="M43 79h2v2h51v-2h1V32h2v49h-2v2H45v-2h-2z"/>
+  <path fill="#797b90" d="M50 73h8v6h-8zm24 1h20v3H74z"/>
+  <path fill="#faf9f3" d="M50 79h8v1h-8zm24-2h20v1H74z"/>
+  <path d="M75 75h18v1H75z"/>
+  <path fill="#43b781" d="M51 74h6v4h-6z"/>
+  <path fill="#abf5aa" d="M51 74h5v2h-5z"/>
+
+  <!-- Recessed CRT, blue phosphor and shell prompt -->
+  <path fill="#9a9bad" d="M50 35h42v2h2v30h-2v2H50v-2h-2V37h2z"/>
+  <path fill="#faf9f3" d="M94 37h1v31h-2v2H50v-1h42v-2h2z"/>
+  <path d="M53 37h36v1h2v2h1v24h-1v2h-2v1H53v-1h-2v-2h-1V40h1v-2h2z"/>
+  <path fill="#2358d0" d="M54 39h34v1h2v24h-2v1H54v-1h-2V40h2z"/>
+  <path fill="#3182ff" d="M55 41h33v1h1v19h-2v2H54v-1h-2V44h1v-2h2z"/>
+  <path fill="#62a8ff" d="M56 42h10v1h-8v1h-2v2h-2v-3h2zm12 0h3v1h-3z"/>
+  <path fill="#fff" d="M61 46h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-3v-3h2v-2h2v-1h1v-2h-1v-1h-2v-2h-2zm10 11h11v3H71z"/>
+
+  <!-- Sleeping ginger tabby -->
+  <path d="M69 15h4v-2h4v-2h5V9h13v2h5v2h3v3h3v4h2v4h2v5h-2v3h-4v-1h-4v-2H69z"/>
+  <path fill="#ffb24f" d="M70 17h4v-2h5v-2h4v-2h11v2h5v2h3v3h2v4h2v3h-5v2H70z"/>
+  <path fill="#ffdb8a" d="M82 12h12v1h-9v1h-5v-1h2z"/>
+  <path fill="#d97735" d="M81 13h3v4h-3zm6-2h3v6h-2v-2h-1zm6 0h2v2h2v4h-2v-2h-2zm-14 8h2v5h4v1h11v-2h5v-3h3v5h-3v2H76v-4h3z"/>
+  <path d="M87 26h6v-2h7v-2h6v1h3v3h2v13h-2v3h-6v-2h-2V29H87z"/>
+  <path fill="#ffa54c" d="M93 26h8v-2h4v1h2v2h2v11h-2v2h-3v-2h-1V28h-2v-1h-8z"/>
+  <path fill="#ca6a35" d="M103 29h4v2h-4zm2 5h4v2h-4z"/>
+  <path fill="#fff1cf" d="M103 37h6v2h-2v1h-3v-1h-1z"/>
+  <path d="M51 10h4v2h3v2h8v-2h3v-2h4v8h2v3h2v6h-2v2H53v-1h-3v-2h-2v-6h1v-2h2z"/>
+  <path fill="#ffb24f" d="M53 13h2v1h2v2h10v-2h2v-1h2v6h2v3h2v4h-3v1H53v-1h-2v-2h-1v-3h1v-2h2z"/>
+  <path fill="#d97735" d="M53 14h1v1h2v2h-3zm15 1h2v-1h1v3h-3zm-9 1h2v2h-2zm4 0h2v3h-2z"/>
+  <path fill="#fff0cb" d="M52 23h6v1h8v-1h6v3h-2v1H53v-1h-1z"/>
+  <path d="M53 21h2v1h3v-1h1v2h-6zm12 0h1v1h3v-1h2v2h-6zm-4 2h2v2h-2z"/>
+  <path d="M52 26h6v2h2v3h-2v1h-7v-1h-1v-3h2zm18 0h6v1h2v4h-1v1h-8v-1h-1v-3h2z"/>
+  <path fill="#ffedc5" d="M52 28h5v1h1v1h-6zm18 0h5v1h1v1h-6z"/>
+
+  <!-- Pot and leaves -->
+  <path d="M21 69v-6h-6v-2h-4v-3H8v-4H6v-6h6v1h5v2h3v3h2v-5h-2v-4h-1v-8h5v2h3v3h2v9h-1v4h2v-2h3v-2h7v7h-2v3h-3v2h-5v2h-5v4z"/>
+  <path fill="#57ad72" d="M23 47h-1v-4h-1v-4h2v2h3v3h1v7h-1v4h-2v-5h-1zM8 50h4v1h4v2h3v3h2v5h-5v-2h-4v-3h-2v-3H8zm18 12h2v-3h3v-3h3v-2h4v4h-2v2h-3v2h-4v1h-3z"/>
+  <path fill="#9ee287" d="M9 51h3v1h4v2h2v2h-3v-2h-3v-1H9zm13-11h1v2h2v3h-2v-2h-1zm8 19h2v-3h3v-1h2v2h-3v2h-2v1h-2z"/>
+  <path d="M11 67h24v7h-2v6h-1v5h-2v2H16v-2h-2v-5h-1v-6h-2z"/>
+  <path fill="#faf9f3" d="M13 69h20v3H13zm2 5h16v6h-1v4h-2v1H18v-1h-2v-5h-1z"/>
+  <path fill="#aaadc1" d="M28 69h5v3h-5zm-13 5h16v6h-1v4h-2v1h-8v-1h6v-2h1v-6H15z"/>
+  <path fill="#e0dfdd" d="M18 76h2v6h-2zm4 0h2v6h-2z"/>
+
+  <!-- Keyboard, coiled mouse cable and mouse -->
+  <path d="M36 86h60v10h-1v2H28v-6h2v-2h3v-2h3z"/>
+  <path fill="#a6a6ba" d="M30 93h64v3H30z"/>
+  <path fill="#f3f2eb" d="M37 88h57v6H30v-1h2v-2h2v-1h3z"/>
+  <path fill="url(#keys)" d="M37 88h55v5H34v-3h3z"/>
+  <path fill="#376df4" d="M37 88h4v2h-4zm49 3h6v2h-6z"/>
+  <path fill="#fff" d="M47 91h27v2H47z"/>
+  <path d="M114 70h3v1h2v2h2v7h-2v2h-3v1h-6v4h-2v-5h2v-1h5v-1h2v-2h2v-4h-2v-1h-3z"/>
+  <path d="M104 85h9v2h3v3h2v5h-2v1h-15v-2h-2v-4h2v-3h3z"/>
+  <path fill="#bebdcb" d="M104 87h8v2h2v2h2v3h-14v-1h-1v-2h2v-2h1z"/>
+  <path fill="#fffdf3" d="M105 87h6v2h2v2h-11v-1h2v-2h1z"/>
+  <path d="M107 87h2v3h-2z"/>
+
+  <!-- Coffee -->
+  <path fill="#8e95ad" d="M130 61h-2v-5h2v-3h2v-4h2v5h-2v3h-2zm5 2v-4h2v-4h2v5h-2v3z"/>
+  <path d="M123 67h2v-2h15v2h2v3h4v2h2v8h-2v2h-6v4h-2v2h-12v-2h-2v-4h-1zm19 6v6h3v-6z" fill-rule="evenodd"/>
+  <path fill="#fdfcf5" d="M125 69h15v9h-1v6h-2v2h-10v-2h-1v-5h-1z"/>
+  <path fill="#b7b8cd" d="M136 69h4v9h-1v6h-2v2h-10v-2h7v-1h2z"/>
+  <path fill="#835036" d="M126 67h13v2h-13z"/>
+  <path fill="#337df5" d="M128 75h2v1h1v-1h2v4h-1v1h-1v1h-1v-1h-1v-1h-1z"/>
+</svg>

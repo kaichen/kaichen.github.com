@@ -1,65 +1,17 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-avatar">
-      <img src="/images/avatar.jpg" alt="Kai's avatar" />
-    </div>
-    <div class="hero-text">
-      <h1 class="hero-title">Hey, I'm Kai.</h1>
-      <div class="hero-description">
-        {{ $posts := where .Site.RegularPages "Type" "posts" }}
-        {{ $postCount := len $posts }}
-        {{ $totalWords := 0 }}
-        {{ range $posts }}
-          {{ $totalWords = add $totalWords .WordCount }}
-        {{ end }}
-        {{ $latestPost := index $posts 0 }}
-        <p>你好，我是 Kai，截止目前已写了 {{ $postCount }} 篇文章，大约 {{ $totalWords }} 字，最后更新时间：{{ $latestPost.Date.Format "2006-01-02" }}。</p>
-        <p>#自诩AI研究员 #全栈程序员 #中年大叔模样 #有效加速主义 #游戏玩家 #追番党</p>
-      </div>
-    </div>
-  </div>
+{{ $posts := where .Site.RegularPages "Type" "posts" }}
+<section class="intro" aria-labelledby="intro-title">
+  <h1 id="intro-title">Hey, I’m <span>Kai.</span></h1>
+  <p lang="zh-CN">全栈程序员，<span>自诩 AI 研究员，</span><span>有效加速主义者。</span><br>一个爱玩游戏、爱追番的中年大叔。</p>
+  {{ partial "social.html" . }}
+  <img class="desk" src="/images/desk.svg" alt="" width="304" height="208">
 </section>
 
-<div class="divider"></div>
-
-<div class="content-section">
-    <div class="section-header">
-        <h2 class="section-title">Latest Posts</h2>
-        <p class="section-subtitle">Recent thoughts and updates from my blog</p>
-    </div>
-
-{{ $posts := where .Site.RegularPages "Type" "posts" }}
-{{ $postsToShow := .Site.Params.numberOfLatestPostsToShow | default 8 }}
-{{ $posts := first $postsToShow $posts }}
-<ol class="postlist">
-{{ range $posts }}
-<li class="postlist-item">
-    <a href="{{ .Permalink }}" class="postlist-link">
-        {{ if .Title }}
-        <code class="postlist-item-title">{{ .Title }}</code>
-        {{ else }}
-        <code class="postlist-item-title">{{ .RelPermalink }}</code>
-        {{ end }}
-    </a>
-    <time class="postlist-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-    {{ if .Params.tags }}
-    <div class="postlist-taglist">
-        {{ range .Params.tags }}
-        <span class="postlist-tag">
-            <a href="/blog/categories/{{ . | urlize }}/">#{{ . }}</a>
-        </span>
-        {{ end }}
-    </div>
-    {{ end }}
-</li>
-{{ end }}
-</ol>
-
-{{ $totalPosts := len (where .Site.RegularPages "Type" "posts") }}
-{{ $morePosts := sub $totalPosts (.Site.Params.numberOfLatestPostsToShow | default 8) }}
-{{ if gt $morePosts 0 }}
-<p class="text-center text-muted mt-8">{{ $morePosts }} more post{{ if ne $morePosts 1 }}s{{ end }} available in the <a href="/archive/">archive</a>.</p>
-{{ end }}
-</div>
+<section aria-labelledby="latest">
+  <div class="section-heading">
+    <h2 id="latest">Latest Posts</h2>
+    <a class="more" href="/archive/">All {{ len $posts }} posts {{ partial "icon.html" "right" }}</a>
+  </div>
+  {{ partial "post-list.html" (first (.Site.Params.numberOfLatestPostsToShow | default 8) $posts) }}
+</section>
 {{ end }}

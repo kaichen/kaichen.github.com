@@ -1,0 +1,30 @@
+<script>
+  // Apply the saved choice before the first paint. Follow the OS until a theme is chosen.
+  (() => {
+    const root = document.documentElement;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let choice;
+    try { choice = localStorage.getItem('theme'); } catch {}
+
+    function applyTheme() {
+      const dark = choice ? choice === 'dark' : system.matches;
+      root.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+        meta.content = dark ? '#141517' : '#ffffff';
+      });
+      document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
+    }
+
+    applyTheme();
+    system.addEventListener('change', applyTheme);
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('theme-toggle');
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      toggle.addEventListener('click', () => {
+        choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', choice); } catch {}
+        applyTheme();
+      });
+    });
+  })();
+</script>

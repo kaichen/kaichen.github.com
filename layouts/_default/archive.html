@@ -1,38 +1,30 @@
 {{ define "main" }}
-<div class="page-header">
-    <h1>Archive</h1>
-    <p>A complete collection of all posts organized by year</p>
-</div>
+{{ $posts := (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+{{ $years := $posts.GroupByDate "2006" }}
+{{ $words := 0 }}
+{{ range $posts }}{{ $words = add $words .WordCount }}{{ end }}
 
-{{ $posts := where .Site.RegularPages "Type" "posts" }}
-{{ $posts := $posts.ByDate.Reverse }}
-{{ $byYear := $posts.GroupByDate "2006" }}
-{{ range $byYear }}
-<div class="archive-year">
-    <h2>{{ .Key }}</h2>
-    <div class="archive-list">
-        {{ range .Pages }}
-        <article class="archive-item">
-            <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
-            <a href="{{ .Permalink }}" class="archive-link">
-                {{ if .Title }}
-                    {{ .Title }}
-                {{ else }}
-                    <code>{{ .RelPermalink }}</code>
-                {{ end }}
-            </a>
-            {{ if .Params.tags }}
-            <div class="postlist-taglist">
-                {{ range .Params.tags }}
-                <span class="postlist-tag">
-                    <a href="/blog/categories/{{ . | urlize }}/">#{{ . }}</a>
-                </span>
-                {{ end }}
-            </div>
-            {{ end }}
-        </article>
-        {{ end }}
-    </div>
-</div>
+<header class="page-heading">
+  <div class="section-heading">
+    <h1>{{ .Title }}</h1>
+    <a class="more" href="/blog/categories/">All tags {{ partial "icon.html" "right" }}</a>
+  </div>
+  <p lang="zh-CN">
+    {{ len $posts }} 篇文章，约 {{ lang.FormatNumber 0 $words }} 字。
+    {{- range first 1 $posts }}
+    <span class="last-update">最近更新于 <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>。</span>
+    {{- end }}
+  </p>
+</header>
+<nav class="years" aria-label="Jump to year">
+  {{ range $years }}
+  <a href="#year-{{ .Key }}">{{ .Key }}</a>
+  {{ end }}
+</nav>
+{{ range $years }}
+<section class="archive-year" aria-labelledby="year-{{ .Key }}">
+  <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+  {{ partial "post-list.html" .Pages }}
+</section>
 {{ end }}
 {{ end }}

@@ -1,0 +1,13 @@
+<ol class="post-list">
+  {{ range . }}
+  <li>
+    <div class="post-info">
+      <a class="post-title" href="{{ .RelPermalink }}"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Title | default .RelPermalink }}</a>
+      {{ partial "tags.html" . }}
+    </div>
+    {{ if not .Date.IsZero }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{ end }}
+  </li>
+  {{ end }}
+</ol>

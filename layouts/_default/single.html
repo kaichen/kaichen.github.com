@@ -1,6 +1,9 @@
 {{ define "main" }}
-<article>
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
+<article class="article">
+  <h1 class="page-heading" id="{{ .Title | anchorize }}">{{ .Title }}</h1>
+  <div class="prose"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Content }}</div>
+  {{ if eq .RelPermalink "/about/" }}
+    {{ partial "social.html" . }}
+  {{ end }}
 </article>
 {{ end }}

@@ -1,0 +1,12 @@
+<nav class="social" aria-label="Contact and subscribe">
+  {{ with .Site.Params.github }}
+  <a href="https://github.com/{{ . }}" aria-label="GitHub" title="GitHub">{{ partial "icon.html" "github" }}</a>
+  {{ end }}
+  {{ with .Site.Params.x }}
+  <a href="https://x.com/{{ . }}" aria-label="X (Twitter)" title="X (Twitter)">{{ partial "icon.html" "x" }}</a>
+  {{ end }}
+  {{ with .Site.Params.email }}
+  <a href="mailto:{{ . }}" aria-label="Email Kai" title="{{ . }}">{{ partial "icon.html" "mail" }}</a>
+  {{ end }}
+  <a href="/atom.xml" aria-label="Subscribe via Atom" title="Atom feed">{{ partial "icon.html" "rss" }}</a>
+</nav>
