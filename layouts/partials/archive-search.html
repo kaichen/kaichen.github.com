@@ -1,0 +1,59 @@
+<script>
+  (() => {
+    const search = document.querySelector('.archive-search');
+    const input = search.querySelector('input');
+    const clear = search.querySelector('button');
+    const years = document.querySelector('.years');
+    const result = document.querySelector('output[for="filter"]');
+    const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+    const groups = Array.from(document.querySelectorAll('.archive-year'), year => ({
+      year,
+      posts: Array.from(year.querySelectorAll('li'), row => ({
+        row,
+        text: normalize(Array.from(row.querySelectorAll('a, time'), el => el.textContent).join(' '))
+      }))
+    }));
+
+    function matchesTerm(text, term) {
+      // Short acronyms such as AI shouldn't also match the middle of Rails.
+      if (/^[a-z]{1,2}$/.test(term)) return text.split(/[^a-z]+/).some(word => word.startsWith(term));
+      return text.includes(term);
+    }
+
+    function filter() {
+      const query = normalize(input.value);
+      const terms = query.split(/\s+/);
+      let count = 0;
+      for (const { year, posts } of groups) {
+        let matches = 0;
+        for (const { row, text } of posts) {
+          row.hidden = !terms.every(term => matchesTerm(text, term));
+          if (!row.hidden) matches++;
+        }
+        year.hidden = !matches;
+        count += matches;
+      }
+      years.hidden = !!query;
+      clear.hidden = !input.value;
+      result.textContent = !query ? '' : count ? `找到 ${count} 篇文章` : '没有找到文章，试试其他关键词。';
+    }
+
+    function reset() {
+      input.value = '';
+      filter();
+      input.focus();
+    }
+
+    input.addEventListener('input', event => { if (!event.isComposing) filter(); });
+    input.addEventListener('compositionend', filter);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !event.isComposing && input.value) {
+        event.preventDefault();
+        reset();
+      }
+    });
+    clear.addEventListener('click', reset);
+    window.addEventListener('pageshow', filter);
+    search.hidden = false;
+  })();
+</script>

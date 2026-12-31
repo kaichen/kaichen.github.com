@@ -2,7 +2,7 @@
 {{ if .Data.Term }}
 <a href="/blog/categories/" class="more">{{ partial "icon.html" "left" }} All tags</a>
 {{ end }}
-<h1 class="page-heading">{{ .Title }}</h1>
+<h1 class="page-heading prompt-heading">{{ partial "icon.html" "prompt" }} {{ .Title }}</h1>
 {{ if eq .Kind "taxonomy" }}
 <ul class="topics">
   {{ range .Pages }}

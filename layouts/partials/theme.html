@@ -8,9 +8,14 @@
 
     function applyTheme() {
       const dark = choice ? choice === 'dark' : system.matches;
-      root.dataset.theme = dark ? 'dark' : 'light';
+      const theme = dark ? 'dark' : 'light';
+      // Keep the last landscape in place while its counterpart downloads.
+      if (root.dataset.theme && root.dataset.theme !== theme) {
+        root.dataset.previousTheme = root.dataset.theme;
+      }
+      root.dataset.theme = theme;
       document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-        meta.content = dark ? '#141517' : '#ffffff';
+        meta.content = dark ? '#0b1324' : '#ffffff';
       });
       document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(dark));
     }

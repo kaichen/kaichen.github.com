@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1 class="page-heading">{{ .Title }}</h1>
+<h1 class="page-heading prompt-heading">{{ partial "icon.html" "prompt" }} {{ .Title }}</h1>
 {{ range where .Site.RegularPages "Params.tags" "intersect" (slice "series") }}
 <article class="series">
   <h2><a class="post-title" href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "right" }}</a></h2>

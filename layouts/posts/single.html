@@ -8,6 +8,7 @@
     </div>
   </header>
 
+  {{ partial "contents.html" . }}
   <div class="prose"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>{{ .Content }}</div>
 
   {{ if or .PrevInSection .NextInSection }}

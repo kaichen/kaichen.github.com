@@ -1,15 +1,16 @@
 {{ define "main" }}
 {{ $posts := where .Site.RegularPages "Type" "posts" }}
 <section class="intro" aria-labelledby="intro-title">
-  <h1 id="intro-title">Hey, I’m <span>Kai.</span></h1>
-  <p lang="zh-CN">全栈程序员，<span>自诩 AI 研究员，</span><span>有效加速主义者。</span><br>一个爱玩游戏、爱追番的中年大叔。</p>
-  {{ partial "social.html" . }}
-  <img class="desk" src="/images/desk.svg" alt="" width="304" height="208">
+  <div class="intro-copy">
+    <h1 id="intro-title">Hey, I’m <span>Kai.</span></h1>
+    <p lang="zh-CN">全栈程序员，<span>自诩 AI 研究员，</span><span>有效加速主义者。</span><br>一个爱玩游戏、爱追番的中年大叔。</p>
+    {{ partial "social.html" . }}
+  </div>
 </section>
 
-<section aria-labelledby="latest">
+<section class="home-feed" aria-labelledby="latest">
   <div class="section-heading">
-    <h2 id="latest">Latest Posts</h2>
+    <h2 id="latest" class="prompt-heading">{{ partial "icon.html" "prompt" }} Latest Posts</h2>
     <a class="more" href="/archive/">All {{ len $posts }} posts {{ partial "icon.html" "right" }}</a>
   </div>
   {{ partial "post-list.html" (first (.Site.Params.numberOfLatestPostsToShow | default 8) $posts) }}

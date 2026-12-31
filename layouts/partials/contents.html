@@ -1,0 +1,55 @@
+{{- $sections := slice -}}
+{{- range .Fragments.Headings -}}
+  {{- range .Headings -}}
+    {{- if and (eq .Level 2) .ID }}{{ $sections = $sections | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ge (len $sections) 3 }}
+<details class="contents"{{ if .Params.isCJKLanguage }} lang="zh-CN"{{ end }}>
+  <summary id="contents-label">
+    {{ if .Params.isCJKLanguage }}本文目录{{ else }}On this page{{ end }}
+    {{ partial "icon.html" "down" }}
+  </summary>
+  <nav aria-labelledby="contents-label">
+    {{ range $sections }}
+    <a href="#{{ .ID }}">{{ .Title | plainify | htmlUnescape }}</a>
+    {{ end }}
+  </nav>
+</details>
+<script>
+  (() => {
+    const contents = document.querySelector('.contents');
+    const wide = matchMedia('(min-width: 64rem)');
+    let sections = [];
+    let selected;
+
+    function markSection() {
+      if (!contents.open) return;
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = sections.findLast(({ heading }) =>
+        heading && heading.getBoundingClientRect().top <= (atEnd ? innerHeight : innerHeight / 4)
+      )?.link;
+      if (current === selected) return;
+      selected?.removeAttribute('aria-current');
+      current?.setAttribute('aria-current', 'location');
+      selected = current;
+    }
+
+    function setLayout() {
+      contents.open = wide.matches;
+      markSection();
+    }
+
+    setLayout();
+    wide.addEventListener('change', setLayout);
+    contents.addEventListener('toggle', markSection);
+    document.addEventListener('DOMContentLoaded', () => {
+      sections = Array.from(contents.querySelectorAll('a'), link => ({
+        link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+      }));
+      markSection();
+      document.addEventListener('scroll', markSection, { passive: true });
+    });
+  })();
+</script>
+{{- end }}

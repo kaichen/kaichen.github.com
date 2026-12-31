@@ -6,7 +6,7 @@
 
 <header class="page-heading">
   <div class="section-heading">
-    <h1>{{ .Title }}</h1>
+    <h1 class="prompt-heading">{{ partial "icon.html" "prompt" }} {{ .Title }}</h1>
     <a class="more" href="/blog/categories/">All tags {{ partial "icon.html" "right" }}</a>
   </div>
   <p lang="zh-CN">
@@ -16,15 +16,24 @@
     {{- end }}
   </p>
 </header>
-<nav class="years" aria-label="Jump to year">
-  {{ range $years }}
-  <a href="#year-{{ .Key }}">{{ .Key }}</a>
-  {{ end }}
-</nav>
+<div class="archive-tools">
+  <search class="archive-search" lang="zh-CN" hidden>
+    {{ partial "icon.html" "search" }}
+    <input type="search" id="filter" placeholder="搜索标题、标签或年份" aria-label="搜索标题、标签或年份" autocomplete="off" spellcheck="false">
+    <button type="button" aria-label="清空搜索" hidden>{{ partial "icon.html" "close" }}</button>
+  </search>
+  <nav class="years" aria-label="Jump to year">
+    {{ range $years }}
+    <a href="#year-{{ .Key }}">{{ .Key }}</a>
+    {{ end }}
+  </nav>
+  <output for="filter" lang="zh-CN" aria-live="polite"></output>
+</div>
 {{ range $years }}
 <section class="archive-year" aria-labelledby="year-{{ .Key }}">
   <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
   {{ partial "post-list.html" .Pages }}
 </section>
 {{ end }}
+{{ partial "archive-search.html" . }}
 {{ end }}

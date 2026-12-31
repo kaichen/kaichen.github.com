@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0b1324" media="(prefers-color-scheme: dark)">
   <meta name="robots" content="max-snippet:-1, max-image-preview: large, max-video-preview: -1">
   <title>{{ block "title" . }}{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ .Site.Title }}{{ end }}</title>
 
@@ -24,7 +24,10 @@
   <link rel="alternate" href="/feed.json" type="application/json" title="{{ .Site.Title }}">
   <meta name="generator" content="Hugo {{ hugo.Version }}">
 
-  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {{ if .IsHome }}
+  <link rel="preload" href="/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {{ end }}
   {{ partial "theme.html" . }}
   {{ $stylesheet := resources.Get "css/index.css" | fingerprint }}
   <link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
@@ -32,7 +35,7 @@
   <script defer src="https://us.umami.is/script.js" data-website-id="523b8a8a-d5ac-467d-8a2d-16ce38a86f2b"></script>
   {{ end }}
 </head>
-<body id="top">
+<body id="top"{{ if .IsHome }} class="home"{{ end }}>
   <a href="#skip" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <a href="/" class="home-link"{{ if .IsHome }} aria-current="page"{{ end }}>

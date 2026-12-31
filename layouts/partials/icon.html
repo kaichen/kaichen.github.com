@@ -3,6 +3,14 @@
   <path d="M20.8 13.1A9 9 0 0 1 10.9 3.2a9 9 0 1 0 9.9 9.9Z"/>
   {{- else if eq . "sun" -}}
   <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+  {{- else if eq . "prompt" -}}
+  <path stroke="none" fill="currentColor" d="M1 4h5v3h3v3h3v4H9v3H6v3H1v-3h3v-3h3v-4H4V7H1zM12 17h11v3H12z"/>
+  {{- else if eq . "search" -}}
+  <circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/>
+  {{- else if eq . "close" -}}
+  <path d="m6 6 12 12M18 6 6 18"/>
+  {{- else if eq . "down" -}}
+  <path d="m6 9 6 6 6-6"/>
   {{- else if eq . "right" -}}
   <path d="M4 12h16m-7-7 7 7-7 7"/>
   {{- else if eq . "left" -}}
