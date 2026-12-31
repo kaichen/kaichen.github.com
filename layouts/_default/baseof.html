@@ -26,7 +26,8 @@
 
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   {{ partial "theme.html" . }}
-  <link rel="stylesheet" href="/css/index.css">
+  {{ $stylesheet := resources.Get "css/index.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $stylesheet.RelPermalink }}">
   {{ if .Site.Params.analytics.provider }}
   <script defer src="https://us.umami.is/script.js" data-website-id="523b8a8a-d5ac-467d-8a2d-16ce38a86f2b"></script>
   {{ end }}

@@ -13,6 +13,11 @@ enableGitInfo = true
   source = "static/images/avatar.jpg"
   target = "assets/images/avatar.jpg"
 
+# Give each stylesheet revision a unique URL while keeping the old URL available.
+[[module.mounts]]
+  source = "static/css/index.css"
+  target = "assets/css/index.css"
+
 # Pagination
 [pagination]
   pagerSize = 8
